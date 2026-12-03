@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-02T14:51:40Z",
+  "updated_at": "2026-12-03T19:18:18Z",
   "totals": {
     "fetched": 66,
-    "after_filter": 37,
-    "after_dedup": 37,
+    "after_filter": 38,
+    "after_dedup": 38,
     "duplicates_merged": 0,
-    "feed": 37
+    "feed": 38
   },
   "sources": {
     "osvitaua": {
       "status": "ok",
       "fetched": 31,
-      "after_filter": 14,
-      "after_dedup": 14
+      "after_filter": 15,
+      "after_dedup": 15
     },
     "nus": {
       "status": "ok",
