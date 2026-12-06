@@ -4,11 +4,18 @@ import type { QuizSet } from '../types'
 interface QuizPlayerProps {
   quiz: QuizSet
   gameMode: boolean
+  isFullscreen?: boolean
+  onLaunchFullscreen?: () => void | Promise<void>
 }
 
 type Phase = 'intro' | 'playing' | 'finished'
 
-export default function QuizPlayer({ quiz, gameMode }: QuizPlayerProps) {
+export default function QuizPlayer({
+  quiz,
+  gameMode,
+  isFullscreen = false,
+  onLaunchFullscreen,
+}: QuizPlayerProps) {
   const total = quiz.questions.length
   const timePerQuestion = gameMode ? quiz.timePerQuestion ?? 30 : 0
 
@@ -115,9 +122,22 @@ export default function QuizPlayer({ quiz, gameMode }: QuizPlayerProps) {
             <span>балів за відповідь</span>
           </div>
         </div>
-        <button className="btn-primary" onClick={start}>
-          {gameMode ? '▶ Почати гру' : '▶ Почати тест'}
-        </button>
+        <div className="quiz-start-actions">
+          <button className="btn-primary" onClick={start}>
+            {gameMode ? '▶ Почати гру' : '▶ Почати тест'}
+          </button>
+          {!isFullscreen && onLaunchFullscreen && (
+            <button
+              className="btn-secondary"
+              onClick={() => {
+                void onLaunchFullscreen()
+                start()
+              }}
+            >
+              ⛶ Запустити на весь екран
+            </button>
+          )}
+        </div>
         <p className="quiz-note">
           Питання згенеровані ШІ. Перед використанням у класі перевірте зміст і правильні відповіді.
         </p>
@@ -214,6 +234,17 @@ export default function QuizPlayer({ quiz, gameMode }: QuizPlayerProps) {
           )}
           <span className="quiz-score">{score} балів</span>
           {streak > 1 && <span className="quiz-streak">🔥 {streak}</span>}
+          {!isFullscreen && onLaunchFullscreen && (
+            <button
+              type="button"
+              className="icon-btn"
+              title="На весь екран"
+              aria-label="На весь екран"
+              onClick={() => void onLaunchFullscreen()}
+            >
+              ⛶
+            </button>
+          )}
         </div>
       </div>
 

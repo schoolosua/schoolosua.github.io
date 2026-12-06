@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GeneratorForm, Material } from '../types'
 import { getDifficulty, getMaterialType, getSubject, getWorkFormat } from '../presets'
 import { markdownToHtml } from '../markdown'
+import { useElementFullscreen } from '../useElementFullscreen'
 import {
   copyText,
   downloadJson,
@@ -53,6 +54,21 @@ export default function ResultPanel({
 }: ResultPanelProps) {
   const [exporting, setExporting] = useState(false)
   const streamRef = useRef<HTMLPreElement>(null)
+  const { ref: cardRef, isFullscreen, enter: enterFullscreen, exit: exitFullscreen, toggle: toggleFullscreen } =
+    useElementFullscreen<HTMLElement>()
+
+  // У CSS-фолбеку картка лежить у .workspace (z-index: 2), тому шапка сайту
+  // перекривала б повноекранний режим. Піднімаємо контейнер над шапкою.
+  useEffect(() => {
+    if (!isFullscreen) return
+    const workspace = cardRef.current?.closest('.workspace') as HTMLElement | null
+    if (!workspace) return
+    const previous = workspace.style.zIndex
+    workspace.style.zIndex = '300'
+    return () => {
+      workspace.style.zIndex = previous
+    }
+  }, [cardRef, isFullscreen])
 
   useEffect(() => {
     if (streamRef.current) {
@@ -160,7 +176,16 @@ export default function ResultPanel({
 
   if (material) {
     return (
-      <section className="result-card printable">
+      <section
+        ref={cardRef}
+        className={isFullscreen ? 'result-card printable is-fullscreen' : 'result-card printable'}
+      >
+        {isFullscreen && (
+          <button type="button" className="fullscreen-exit no-print" onClick={exitFullscreen}>
+            ✕ Вийти з повного екрана
+          </button>
+        )}
+
         <div className="print-header print-only">
           <strong>SchoolOS · Ludus</strong>
           <span>
@@ -207,6 +232,9 @@ export default function ResultPanel({
           <button className="tool-btn" onClick={printMaterial}>
             🖨 Друк / PDF
           </button>
+          <button className="tool-btn" onClick={toggleFullscreen}>
+            ⛶ На весь екран
+          </button>
           <button className="tool-btn" onClick={onSave} disabled={isSaved}>
             {isSaved ? '✓ Збережено' : '♡ Зберегти'}
           </button>
@@ -223,11 +251,20 @@ export default function ResultPanel({
         )}
 
         {material.mode === 'quiz' && material.quiz && (
-          <QuizPlayer quiz={material.quiz} gameMode={material.typeId === 'game'} />
+          <QuizPlayer
+            quiz={material.quiz}
+            gameMode={material.typeId === 'game'}
+            isFullscreen={isFullscreen}
+            onLaunchFullscreen={enterFullscreen}
+          />
         )}
 
         {material.mode === 'flashcards' && material.flashcards && (
-          <FlashcardPlayer set={material.flashcards} />
+          <FlashcardPlayer
+            set={material.flashcards}
+            isFullscreen={isFullscreen}
+            onLaunchFullscreen={enterFullscreen}
+          />
         )}
 
         <p className="result-disclaimer">

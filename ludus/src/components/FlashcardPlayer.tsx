@@ -3,6 +3,8 @@ import type { FlashcardSet } from '../types'
 
 interface FlashcardPlayerProps {
   set: FlashcardSet
+  isFullscreen?: boolean
+  onLaunchFullscreen?: () => void | Promise<void>
 }
 
 type Phase = 'intro' | 'playing' | 'finished'
@@ -16,7 +18,11 @@ function shuffleNumbers(values: number[]): number[] {
   return result
 }
 
-export default function FlashcardPlayer({ set }: FlashcardPlayerProps) {
+export default function FlashcardPlayer({
+  set,
+  isFullscreen = false,
+  onLaunchFullscreen,
+}: FlashcardPlayerProps) {
   const [phase, setPhase] = useState<Phase>('intro')
   const [deck, setDeck] = useState<number[]>(() => set.cards.map((_, index) => index))
   const [position, setPosition] = useState(0)
@@ -88,6 +94,17 @@ export default function FlashcardPlayer({ set }: FlashcardPlayerProps) {
           <button className="btn-secondary" onClick={() => start(shuffleNumbers(set.cards.map((_, index) => index)))}>
             🔀 Перемішати
           </button>
+          {!isFullscreen && onLaunchFullscreen && (
+            <button
+              className="btn-secondary"
+              onClick={() => {
+                void onLaunchFullscreen()
+                start()
+              }}
+            >
+              ⛶ На весь екран
+            </button>
+          )}
         </div>
         <p className="quiz-note">Картки згенеровані ШІ. Перевірте точність визначень перед уроком.</p>
       </div>
@@ -136,6 +153,17 @@ export default function FlashcardPlayer({ set }: FlashcardPlayerProps) {
           <button className="icon-btn" title="Перемішати решту" onClick={reshuffleRemaining}>
             🔀
           </button>
+          {!isFullscreen && onLaunchFullscreen && (
+            <button
+              type="button"
+              className="icon-btn"
+              title="На весь екран"
+              aria-label="На весь екран"
+              onClick={() => void onLaunchFullscreen()}
+            >
+              ⛶
+            </button>
+          )}
         </div>
       </div>
 
