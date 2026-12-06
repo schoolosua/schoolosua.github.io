@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FlashcardSet } from '../types'
+import MathText from './MathText'
 
 interface FlashcardPlayerProps {
   set: FlashcardSet
@@ -71,8 +72,14 @@ export default function FlashcardPlayer({
         <div className="quiz-intro-icon" aria-hidden="true">
           🃏
         </div>
-        <h3>{set.title}</h3>
-        {set.description && <p className="quiz-description">{set.description}</p>}
+        <h3>
+          <MathText text={set.title} />
+        </h3>
+        {set.description && (
+          <p className="quiz-description">
+            <MathText text={set.description} />
+          </p>
+        )}
         <div className="quiz-stats">
           <div>
             <strong>{set.cards.length}</strong>
@@ -180,12 +187,16 @@ export default function FlashcardPlayer({
         <span className="flashcard-inner">
           <span className="flashcard-face flashcard-front">
             <span className="flashcard-label">Питання / термін</span>
-            <span className="flashcard-text">{card.front}</span>
+            <span className="flashcard-text">
+              <MathText text={card.front} />
+            </span>
             <span className="flashcard-hint-note">Натисніть, щоб перевернути</span>
           </span>
           <span className="flashcard-face flashcard-back">
             <span className="flashcard-label">Відповідь</span>
-            <span className="flashcard-text">{card.back}</span>
+            <span className="flashcard-text">
+              <MathText text={card.back} />
+            </span>
             <span className="flashcard-hint-note">Натисніть, щоб повернутися</span>
           </span>
         </span>
@@ -194,7 +205,9 @@ export default function FlashcardPlayer({
       {card.hint && (
         <div className="flashcard-hint">
           {hintOpen ? (
-            <p>💡 {card.hint}</p>
+            <p>
+              💡 <MathText text={card.hint} />
+            </p>
           ) : (
             <button className="link-btn" onClick={() => setHintOpen(true)}>
               Показати підказку

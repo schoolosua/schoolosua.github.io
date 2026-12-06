@@ -12,6 +12,7 @@ import {
 } from '../exportMaterial'
 import QuizPlayer from './QuizPlayer'
 import FlashcardPlayer from './FlashcardPlayer'
+import MathText from './MathText'
 
 interface ResultPanelProps {
   material: Material | null
@@ -200,7 +201,9 @@ export default function ResultPanel({
             </span>
             <div>
               <p className="eyebrow">{material.meta.typeLabel}</p>
-              <h2>{material.title}</h2>
+              <h2>
+                <MathText text={material.title} />
+              </h2>
             </div>
           </div>
           <div className="result-meta">

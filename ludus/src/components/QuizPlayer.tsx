@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { QuizSet } from '../types'
+import MathText from './MathText'
 
 interface QuizPlayerProps {
   quiz: QuizSet
@@ -106,8 +107,14 @@ export default function QuizPlayer({
         <div className="quiz-intro-icon" aria-hidden="true">
           {gameMode ? '🎮' : '✅'}
         </div>
-        <h3>{quiz.title}</h3>
-        {quiz.description && <p className="quiz-description">{quiz.description}</p>}
+        <h3>
+          <MathText text={quiz.title} />
+        </h3>
+        {quiz.description && (
+          <p className="quiz-description">
+            <MathText text={quiz.description} />
+          </p>
+        )}
         <div className="quiz-stats">
           <div>
             <strong>{total}</strong>
@@ -199,18 +206,31 @@ export default function QuizPlayer({
                   key={`${item.question}-${itemIndex}`}
                 >
                   <p className="review-question">
-                    <span>{itemIndex + 1}.</span> {item.question}
+                    <span>{itemIndex + 1}.</span> <MathText text={item.question} />
                   </p>
                   <p className="review-answer">
                     Ваша відповідь:{' '}
-                    <strong>{answer === null || answer === undefined ? 'немає (час вийшов)' : item.options[answer]}</strong>
+                    <strong>
+                      {answer === null || answer === undefined ? (
+                        'немає (час вийшов)'
+                      ) : (
+                        <MathText text={item.options[answer]} />
+                      )}
+                    </strong>
                   </p>
                   {!isCorrect && (
                     <p className="review-answer">
-                      Правильно: <strong>{item.options[item.correctIndex]}</strong>
+                      Правильно:{' '}
+                      <strong>
+                        <MathText text={item.options[item.correctIndex]} />
+                      </strong>
                     </p>
                   )}
-                  {item.explanation && <p className="review-explanation">{item.explanation}</p>}
+                  {item.explanation && (
+                    <p className="review-explanation">
+                      <MathText text={item.explanation} />
+                    </p>
+                  )}
                 </div>
               )
             })}
@@ -252,7 +272,9 @@ export default function QuizPlayer({
         <div className="progress-fill" style={{ width: `${progress}%` }} />
       </div>
 
-      <h3 className="quiz-question">{question.question}</h3>
+      <h3 className="quiz-question">
+        <MathText text={question.question} />
+      </h3>
 
       <div className="quiz-options">
         {question.options.map((option, optionIndex) => {
@@ -273,7 +295,9 @@ export default function QuizPlayer({
               onClick={() => setSelected(optionIndex)}
             >
               <span className="option-letter">{String.fromCharCode(1040 + optionIndex)}</span>
-              <span>{option}</span>
+              <span>
+                <MathText text={option} />
+              </span>
             </button>
           )
         })}
@@ -285,9 +309,16 @@ export default function QuizPlayer({
             {selected === question.correctIndex ? '✅ Правильно!' : '❌ Не зовсім.'}
           </strong>
           {selected !== question.correctIndex && (
-            <span> Правильна відповідь: {question.options[question.correctIndex]}.</span>
+            <span>
+              {' '}
+              Правильна відповідь: <MathText text={question.options[question.correctIndex]} />.
+            </span>
           )}
-          {question.explanation && <p>{question.explanation}</p>}
+          {question.explanation && (
+            <p>
+              <MathText text={question.explanation} />
+            </p>
+          )}
         </div>
       )}
 

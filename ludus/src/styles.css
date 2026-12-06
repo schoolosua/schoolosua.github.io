@@ -1362,6 +1362,39 @@ textarea {
   border-radius: 10px;
 }
 
+/* LaTeX-формули (KaTeX) */
+.math-inline .katex {
+  font-size: 1.04em;
+}
+
+.math-display {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.math-block {
+  margin: 0.9em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.math-block .katex-display {
+  margin: 0.4em 0;
+}
+
+.document .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.quiz-option .katex,
+.flashcard-text .katex,
+.review-item .katex {
+  font-size: 1em;
+}
+
 .result-disclaimer {
   margin-top: 26px;
   padding-top: 14px;
@@ -2792,6 +2825,12 @@ textarea {
 
   .document pre,
   .document blockquote {
+    break-inside: avoid;
+  }
+
+  .katex-display,
+  .math-block {
+    overflow: visible;
     break-inside: avoid;
   }
 

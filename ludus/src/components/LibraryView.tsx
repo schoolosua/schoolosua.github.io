@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { Material } from '../types'
 import { MATERIAL_TYPES, getMaterialType } from '../presets'
 import { downloadMaterialDocx } from '../exportMaterial'
+import MathText from './MathText'
 
 interface LibraryViewProps {
   items: Material[]
@@ -151,14 +152,21 @@ export default function LibraryView({
                   </span>
                   <div className="library-card-title">
                     <span className="eyebrow">{type.label}</span>
-                    <h3>{item.title}</h3>
+                    <h3>
+                      <MathText text={item.title} />
+                    </h3>
                   </div>
                   {item.mode !== 'text' && <span className="play-badge">гра</span>}
                 </div>
 
                 <p className="library-topic">
                   {item.meta.subjectLabel} · {item.meta.grade} клас
-                  {item.meta.topic ? ` · ${item.meta.topic}` : ''}
+                  {item.meta.topic ? (
+                    <>
+                      {' · '}
+                      <MathText text={item.meta.topic} />
+                    </>
+                  ) : null}
                 </p>
 
                 <div className="library-tags">
