@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: chronos/package-lock.json
+          cache-dependency-path: |
+            chronos/package-lock.json
+            ludus/package-lock.json
 
       - name: Build Chronos
         working-directory: chronos
@@ -32,13 +34,20 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build Ludus
+        working-directory: ludus
+        run: |
+          npm ci
+          npm run build
+
       - name: Assemble site
         run: |
-          mkdir -p site/chronos
+          mkdir -p site/chronos site/ludus
           cp index.html site/
           cp robots.txt site/
           cp favicon.svg favicon-32.png favicon-192.png apple-touch-icon.png site/
           cp -r chronos/dist/* site/chronos/
+          cp -r ludus/dist/* site/ludus/
           cp -r schoolos-calendar site/
           cp -r news site/
 

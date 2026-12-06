@@ -768,7 +768,7 @@
       <div class="hero-text">
         <div class="marketing-badge">🏫 Екосистема для сучасної школи</div>
         <h1>Один майданчик. <span>Усі інструменти для школи.</span></h1>
-        <p>SchoolOS об'єднує розклад, тестування та планування уроків в одну систему — без паперу, без ручного підрахунку, без зайвої рутини.</p>
+        <p>SchoolOS об'єднує розклад, тестування, планування уроків та генерацію навчальних матеріалів в одну систему — без паперу, без ручного підрахунку, без зайвої рутини.</p>
         <div class="hero-cta-group">
           <a href="#modules" class="btn btn-primary">Переглянути модулі</a>
           <a href="mailto:schoolosua@gmail.com" class="btn btn-ghost">Написати нам</a>
@@ -836,8 +836,8 @@
   <section class="container stats-section">
     <div class="stats-grid">
       <div class="stat-card reveal">
-        <div class="stat-number" data-count="3">0</div>
-        <p>модулі в екосистемі</p>
+        <div class="stat-number" data-count="5">0</div>
+        <p>модулів в екосистемі</p>
       </div>
       <div class="stat-card reveal">
         <div class="stat-number" data-count="30" data-suffix=" сек">0</div>
@@ -961,6 +961,37 @@
         <span class="module-link">Перейти до Chronos →</span>
       </a>
 
+      <a class="module-card reveal" href="/ludus/" title="Перейти до Ludus">
+        <span class="module-badge audience-teacher">Для вчителя</span>
+        <div class="module-head">
+          <div class="module-icon" style="background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(14,165,233,0.12));">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#grad-ludus)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <defs>
+                <linearGradient id="grad-ludus" x1="0" y1="0" x2="24" y2="24">
+                  <stop offset="0%" stop-color="#2563eb"/>
+                  <stop offset="100%" stop-color="#0ea5e9"/>
+                </linearGradient>
+              </defs>
+              <path d="M4 5.5c2.6-1.1 5.3-1.1 8 0 2.7-1.1 5.4-1.1 8 0v12c-2.6-1.1-5.3-1.1-8 0-2.7-1.1-5.4-1.1-8 0z" fill="url(#grad-ludus)" fill-opacity="0.18"/>
+              <line x1="12" y1="5.5" x2="12" y2="17.5"/>
+              <path d="M16.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#d4a13d" stroke="none"/>
+            </svg>
+          </div>
+          <div class="module-head-text">
+            <p class="module-tagline">AI-конструктор матеріалів</p>
+            <h3>Ludus</h3>
+          </div>
+        </div>
+        <p>Робочі аркуші, тести, флеш-картки, квести та інтерактивні ігри для будь-якого предмета — за одним промптом до ШІ.</p>
+        <span class="module-note">Працює з вашим API-ключем</span>
+        <ul class="module-features">
+          <li>10 форматів матеріалів</li>
+          <li>Ігри та тести для учнів</li>
+          <li>Експорт у Word / PDF</li>
+        </ul>
+        <span class="module-link">Перейти до Ludus →</span>
+      </a>
+
       <a class="module-card reveal" href="https://schoolosua.github.io/schoolos-calendar/" title="Перейти до Mentor">
         <span class="module-badge audience-klas">Для класного керівника</span>
         <div class="module-head">
@@ -1035,7 +1066,7 @@
     <div class="chart-card reveal">
       <div>
         <h3>Скільки часу економить SchoolOS</h3>
-        <p>Порівняння середньої кількості годин на тиждень, які вчитель витрачає на розклад, перевірку тестів, складання КТП та плану виховної роботи — вручну проти роботи через модулі SchoolOS.</p>
+        <p>Порівняння середньої кількості годин на тиждень, які вчитель витрачає на розклад, перевірку тестів, складання КТП, план виховної роботи та підготовку матеріалів до уроків — вручну проти роботи через модулі SchoolOS.</p>
         <div class="chart-legend">
           <span><i class="dot manual"></i>Вручну</span>
           <span><i class="dot schoolos"></i>З SchoolOS</span>
@@ -1129,18 +1160,18 @@
         new Chart(chartEl, {
           type: 'bar',
           data: {
-            labels: ['Розклад', 'Перевірка тестів', 'Складання КТП', 'План виховної роботи'],
+            labels: ['Розклад', 'Перевірка тестів', 'Складання КТП', 'План виховної роботи', 'Матеріали до уроків'],
             datasets: [
               {
                 label: 'Вручну (год/тиждень)',
-                data: [6, 5, 4, 3],
+                data: [6, 5, 4, 3, 5],
                 backgroundColor: '#cbd5e1',
                 borderRadius: 8,
                 maxBarThickness: 34
               },
               {
                 label: 'З SchoolOS (год/тиждень)',
-                data: [0.5, 0.5, 0.2, 0.3],
+                data: [0.5, 0.5, 0.2, 0.3, 0.5],
                 backgroundColor: '#2563eb',
                 borderRadius: 8,
                 maxBarThickness: 34
@@ -1169,10 +1200,10 @@
             new Chart(chartEl, {
               type: 'bar',
               data: {
-                labels: ['Розклад', 'Перевірка тестів', 'Складання КТП', 'План виховної роботи'],
+                labels: ['Розклад', 'Перевірка тестів', 'Складання КТП', 'План виховної роботи', 'Матеріали до уроків'],
                 datasets: [
-                  { label: 'Вручну (год/тиждень)', data: [6, 5, 4, 3], backgroundColor: '#cbd5e1', borderRadius: 8, maxBarThickness: 34 },
-                  { label: 'З SchoolOS (год/тиждень)', data: [0.5, 0.5, 0.2, 0.3], backgroundColor: '#2563eb', borderRadius: 8, maxBarThickness: 34 }
+                  { label: 'Вручну (год/тиждень)', data: [6, 5, 4, 3, 5], backgroundColor: '#cbd5e1', borderRadius: 8, maxBarThickness: 34 },
+                  { label: 'З SchoolOS (год/тиждень)', data: [0.5, 0.5, 0.2, 0.3, 0.5], backgroundColor: '#2563eb', borderRadius: 8, maxBarThickness: 34 }
                 ]
               },
               options: {
