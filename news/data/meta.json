@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-09T03:11:21Z",
+  "updated_at": "2026-12-09T19:55:06Z",
   "totals": {
-    "fetched": 51,
-    "after_filter": 30,
-    "after_dedup": 30,
+    "fetched": 65,
+    "after_filter": 35,
+    "after_dedup": 35,
     "duplicates_merged": 0,
-    "feed": 30
+    "feed": 35
   },
   "sources": {
     "osvitaua": {
       "status": "ok",
       "fetched": 31,
-      "after_filter": 19,
-      "after_dedup": 19
+      "after_filter": 17,
+      "after_dedup": 17
     },
     "nus": {
-      "status": "error",
-      "error": "порожня відповідь",
-      "after_filter": 0,
-      "after_dedup": 0
+      "status": "ok",
+      "fetched": 15,
+      "after_filter": 9,
+      "after_dedup": 9
     },
     "uctoao": {
       "status": "ok",
       "fetched": 8,
-      "after_filter": 6,
-      "after_dedup": 6
+      "after_filter": 5,
+      "after_dedup": 5
     },
     "ombudsman": {
       "status": "ok",
@@ -34,12 +34,10 @@
     },
     "mon": {
       "status": "ok",
-      "fetched": 9,
-      "after_filter": 3,
-      "after_dedup": 3
+      "fetched": 8,
+      "after_filter": 2,
+      "after_dedup": 2
     }
   },
-  "warnings": [
-    "nus: порожня відповідь"
-  ]
+  "warnings": []
 }
