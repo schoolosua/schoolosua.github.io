@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-13T11:31:51Z",
+  "updated_at": "2026-12-14T03:11:18Z",
   "totals": {
-    "fetched": 64,
-    "after_filter": 43,
-    "after_dedup": 43,
+    "fetched": 49,
+    "after_filter": 30,
+    "after_dedup": 30,
     "duplicates_merged": 0,
-    "feed": 43
+    "feed": 30
   },
   "sources": {
     "osvitaua": {
@@ -15,10 +15,10 @@
       "after_dedup": 19
     },
     "nus": {
-      "status": "ok",
-      "fetched": 15,
-      "after_filter": 13,
-      "after_dedup": 13
+      "status": "error",
+      "error": "порожня відповідь",
+      "after_filter": 0,
+      "after_dedup": 0
     },
     "uctoao": {
       "status": "ok",
@@ -39,5 +39,7 @@
       "after_dedup": 4
     }
   },
-  "warnings": []
+  "warnings": [
+    "nus: порожня відповідь"
+  ]
 }
