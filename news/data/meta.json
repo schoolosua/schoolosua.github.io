@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-21T03:51:34Z",
+  "updated_at": "2026-12-21T14:09:08Z",
   "totals": {
     "fetched": 64,
-    "after_filter": 39,
-    "after_dedup": 39,
+    "after_filter": 43,
+    "after_dedup": 43,
     "duplicates_merged": 0,
-    "feed": 39
+    "feed": 43
   },
   "sources": {
     "osvitaua": {
       "status": "ok",
       "fetched": 31,
-      "after_filter": 21,
-      "after_dedup": 21
+      "after_filter": 22,
+      "after_dedup": 22
     },
     "nus": {
       "status": "ok",
       "fetched": 15,
-      "after_filter": 8,
-      "after_dedup": 8
+      "after_filter": 11,
+      "after_dedup": 11
     },
     "uctoao": {
       "status": "ok",
