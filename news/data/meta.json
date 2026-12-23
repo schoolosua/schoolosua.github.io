@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-23T13:03:06Z",
+  "updated_at": "2026-12-23T22:32:24Z",
   "totals": {
-    "fetched": 63,
-    "after_filter": 38,
+    "fetched": 64,
+    "after_filter": 39,
     "after_dedup": 38,
-    "duplicates_merged": 0,
+    "duplicates_merged": 1,
     "feed": 38
   },
   "sources": {
@@ -12,7 +12,7 @@
       "status": "ok",
       "fetched": 31,
       "after_filter": 21,
-      "after_dedup": 21
+      "after_dedup": 20
     },
     "nus": {
       "status": "ok",
@@ -34,9 +34,9 @@
     },
     "mon": {
       "status": "ok",
-      "fetched": 6,
-      "after_filter": 2,
-      "after_dedup": 2
+      "fetched": 7,
+      "after_filter": 3,
+      "after_dedup": 3
     }
   },
   "warnings": []
