@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T04:29:38Z",
+  "updated_at": "2026-12-26T12:22:46Z",
   "totals": {
-    "fetched": 66,
-    "after_filter": 38,
-    "after_dedup": 38,
+    "fetched": 63,
+    "after_filter": 37,
+    "after_dedup": 37,
     "duplicates_merged": 0,
-    "feed": 38
+    "feed": 37
   },
   "sources": {
     "osvitaua": {
@@ -34,9 +34,9 @@
     },
     "mon": {
       "status": "ok",
-      "fetched": 9,
-      "after_filter": 2,
-      "after_dedup": 2
+      "fetched": 6,
+      "after_filter": 1,
+      "after_dedup": 1
     }
   },
   "warnings": []
