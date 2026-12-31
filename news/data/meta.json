@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31T04:54:53Z",
+  "updated_at": "2026-12-31T13:51:42Z",
   "totals": {
     "fetched": 69,
-    "after_filter": 43,
-    "after_dedup": 42,
+    "after_filter": 42,
+    "after_dedup": 41,
     "duplicates_merged": 1,
-    "feed": 42
+    "feed": 41
   },
   "sources": {
     "osvitaua": {
@@ -29,8 +29,8 @@
     "ombudsman": {
       "status": "ok",
       "fetched": 3,
-      "after_filter": 2,
-      "after_dedup": 2
+      "after_filter": 1,
+      "after_dedup": 1
     },
     "mon": {
       "status": "ok",
